@@ -1,0 +1,2 @@
+f586379fb91b96821c2ba3e2eeb46577d432625380ffd80fe7b5601ca5548ece  kubepilot-full-linux-amd64.tar.gz
+3f92100d71a96387d281f4b3edd364989181c8fb091fc3d2ac2224d95c52a884  kubepilot-web-linux-amd64.tar.gz

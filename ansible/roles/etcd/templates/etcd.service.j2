@@ -1,0 +1,18 @@
+[Unit]
+Description=Etcd Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=etcd
+EnvironmentFile=-/etc/etcd/etcd.conf
+ExecStart=/usr/bin/etcd $FLAG
+
+NotifyAccess=all
+Restart=always
+RestartSec=10s
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

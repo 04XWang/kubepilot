@@ -1,0 +1,571 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+  background: #f4f6f8;
+  color: #1e2933;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Base reset keeps the operations console predictable across Windows and Linux browsers. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* The desktop layout is a three-column tool surface: actions, form, preview/logs. */
+.app-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(620px, 1fr) minmax(420px, 34vw);
+  grid-template-rows: 68px calc(100vh - 68px);
+  min-height: 100vh;
+}
+
+/* Header stays compact because this is a deployment tool, not a landing page. */
+.topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid #d8dee6;
+  background: #ffffff;
+}
+
+.brandline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 760;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 720;
+}
+
+.subtle {
+  display: block;
+  margin-top: 4px;
+  color: #687586;
+  font-size: 12px;
+}
+
+.sidebar,
+.preview,
+.workspace {
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Sidebar contains operation choice, dangerous-action confirmation, and recent jobs. */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border-right: 1px solid #d8dee6;
+  background: #ffffff;
+}
+
+.workspace {
+  padding: 18px;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 18px 18px 0;
+}
+
+/* Main form sections use simple bordered surfaces for scanning dense deployment settings. */
+.surface {
+  background: #ffffff;
+  border: 1px solid #d8dee6;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.preview .surface {
+  margin-bottom: 0;
+}
+
+.env-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.env-strip .section-title {
+  margin-bottom: 8px;
+}
+
+.env-facts,
+.tool-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.env-facts span,
+.tool-state span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid #d8dee6;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #374553;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.tool-state span {
+  border-color: #f1cf88;
+  background: #fff8e8;
+  color: #7a5400;
+}
+
+.tool-state span.ok {
+  border-color: #9bd8b6;
+  background: #effaf4;
+  color: #14643e;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.section-title .mini-button {
+  margin-left: auto;
+}
+
+.label,
+label span {
+  display: block;
+  color: #536170;
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+
+/* Inputs use fixed heights so rows do not jump when values change. */
+input,
+select {
+  width: 100%;
+  height: 36px;
+  border: 1px solid #cbd3dd;
+  border-radius: 6px;
+  padding: 0 10px;
+  background: #ffffff;
+  color: #1e2933;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #2878bd;
+  box-shadow: 0 0 0 3px rgba(40, 120, 189, 0.13);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  box-shadow: none;
+}
+
+.field-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.field-grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.field-grid.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.toggle-row,
+.plugin-row,
+.component-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.toggle-row label,
+.component-grid label,
+.plugin-row label,
+.small-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d8dee6;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #2d3844;
+  font-size: 13px;
+}
+
+.plugin-row label.active {
+  border-color: #2878bd;
+  background: #edf6ff;
+}
+
+/* Segmented controls and tabs are used for mutually exclusive choices. */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border: 1px solid #cbd3dd;
+  border-radius: 7px;
+  background: #f4f6f8;
+}
+
+.segmented button,
+.tabs button {
+  height: 32px;
+  border-radius: 5px;
+  background: transparent;
+  color: #536170;
+  font-weight: 650;
+}
+
+.segmented button.active,
+.tabs button.active {
+  background: #ffffff;
+  color: #12324c;
+  box-shadow: 0 1px 3px rgba(25, 35, 45, 0.12);
+}
+
+.operation-list,
+.job-list {
+  display: grid;
+  gap: 8px;
+}
+
+.operation-list button,
+.job-list button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #f4f6f8;
+  color: #273441;
+  text-align: left;
+}
+
+.operation-list button.active {
+  background: #12324c;
+  color: #ffffff;
+}
+
+.job-list button {
+  justify-content: space-between;
+}
+
+.job-list small {
+  color: #687586;
+}
+
+.rail-section {
+  display: grid;
+  gap: 8px;
+}
+
+.danger-box {
+  padding: 10px;
+  border: 1px solid #ef9a9a;
+  border-radius: 8px;
+  background: #fff5f5;
+}
+
+.primary-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 42px;
+  border-radius: 7px;
+  background: #1f7a4c;
+  color: #ffffff;
+  font-weight: 760;
+}
+
+.icon-button,
+.mini-button,
+.table-title button,
+.node-row button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #cbd3dd;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #2d3844;
+}
+
+.node-line {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.node-line label,
+.lb-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Node tables are intentionally dense: IP, hostname, role-specific flags, remove button. */
+.cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.node-table {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.table-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  color: #2d3844;
+  font-weight: 720;
+}
+
+.node-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 34px;
+  gap: 8px;
+}
+
+.node-table:nth-child(3) .node-row {
+  grid-template-columns: 1fr 1fr auto 34px;
+}
+
+.haproxy-row {
+  grid-template-columns: 1fr 1fr 110px 90px 34px;
+}
+
+.lb-bar {
+  display: grid;
+  grid-template-columns: auto auto 1fr 120px;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 0 8px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 3px;
+  border: 1px solid #d8dee6;
+  border-radius: 7px;
+  background: #f4f6f8;
+  margin-bottom: 12px;
+}
+
+/* Preview and logs use monospace blocks because the content is generated config and Ansible output. */
+pre {
+  margin: 0;
+  min-height: 220px;
+  max-height: 42vh;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid #d8dee6;
+  border-radius: 7px;
+  background: #0f1720;
+  color: #d7e1ec;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.preview-surface {
+  min-height: 48vh;
+}
+
+.log-surface {
+  flex: 1;
+  min-height: 280px;
+}
+
+.log {
+  max-height: 34vh;
+}
+
+.job-meta {
+  display: flex;
+  gap: 8px;
+  margin: -4px 0 10px;
+  color: #687586;
+  font-size: 12px;
+}
+
+/* Status colors are quiet but distinct enough to read during long-running playbooks. */
+.status-pill {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e8eef5;
+  color: #536170;
+  font-size: 12px;
+  font-weight: 720;
+}
+
+.status-pill.running {
+  background: #fff6d8;
+  color: #765a00;
+}
+
+.status-pill.succeeded {
+  background: #e5f7ee;
+  color: #0f6a3d;
+}
+
+.status-pill.failed {
+  background: #ffe8e8;
+  color: #9f2727;
+}
+
+.error-bar {
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #ef9a9a;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #8a1f1f;
+}
+
+.loading {
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #d8dee6;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+/* Mobile keeps all controls usable by stacking fields into one column. */
+@media (max-width: 1280px) {
+  .app-shell {
+    grid-template-columns: 240px minmax(520px, 1fr);
+    grid-template-rows: 68px auto auto;
+  }
+
+  .preview {
+    grid-column: 2;
+    padding: 0 18px 18px;
+  }
+
+  .sidebar {
+    grid-row: 2 / 4;
+  }
+
+  .field-grid.five,
+  .field-grid.four,
+  .cluster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .env-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    display: block;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .sidebar,
+  .workspace,
+  .preview {
+    padding: 14px;
+    border-right: 0;
+  }
+
+  .field-grid.five,
+  .field-grid.four,
+  .cluster-grid,
+  .node-line,
+  .lb-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .node-row,
+  .node-table:nth-child(3) .node-row,
+  .haproxy-row {
+    grid-template-columns: 1fr;
+  }
+}

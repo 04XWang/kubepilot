@@ -1,0 +1,21 @@
+# Frontend dependencies are reproducible from web/package-lock.json.
+web/node_modules/
+
+# Runtime job workspaces and logs can contain node IPs, generated certificates, and command output.
+runtime/
+
+# Temporary download files are removed by scripts, but keep accidental leftovers out of commits.
+*.part
+
+# Local build outputs are reproducible.
+kubepilot-server
+kubepilot-server-linux-amd64
+kubepilot-server.exe
+web/dist/
+releases/
+
+# Expanded offline packages and toolchains stay in the local archive directory.
+# The verified delivery tarballs under archives/deploy-packages/ are committed
+# through Git LFS so the repository still carries the reusable deployment pack.
+archives/offline/
+archives/tools/

@@ -1,0 +1,25 @@
+# 本分组内填写etcd服务器及主机名, 可与master服务器重叠部署
+[etcd]
+10.0.0.1 hostname=etcd-001
+10.0.0.2 hostname=etcd-002
+10.0.0.3 hostname=etcd-003
+
+# 使用云负载均衡时，可以注释以下haproxy内容
+[haproxy]
+10.0.0.31 hostname=haproxy-001 type=MASTER priority=100
+10.0.0.32 hostname=haproxy-002 type=BACKUP priority=90
+10.0.0.33 hostname=haproxy-003 type=BACKUP priority=80
+
+# 本分组内填写控制面节点及主机名
+[master]
+10.0.0.11 hostname=master-001
+10.0.0.12 hostname=master-002
+10.0.0.13 hostname=master-003
+
+# 本分组内填写工作节点及主机名
+# 添加gpu=true 表示节点为GPU节点，运行时会配置使用GPU并且添加nvidia.com/gpu=true标签
+# 启用GPU时，请先参考README先行在节点安装GPU驱动
+[worker]
+10.0.0.21 hostname=worker-001 gpu=false
+10.0.0.22 hostname=worker-002 gpu=false
+10.0.0.23 hostname=worker-003 gpu=false
