@@ -16,6 +16,18 @@ KubePilot 是一个 Kubernetes 部署控制台。它把已经验证过的 Ansibl
 
 ## 目录结构
 
+| 目录/文件 | 作用说明 |
+| --- | --- |
+| `ansible/` | 已验证的 Kubernetes Ansible 部署脚本目录，真实部署、重置、磁盘格式化、证书分发和健康检查都由这里的 playbook 执行。 |
+| `archives/` | 本地部署物料归档目录，保存已验证交付包、SHA256 校验文件，以及本机生成的离线包和工具包。 |
+| `docs/` | 中文文档和验收材料目录，包含服务器部署说明、Web 操作说明、离线物料说明、验收记录和页面截图。 |
+| `scripts/` | 辅助脚本目录，包含构建、启动、安装 Ansible 依赖、安装离线工具包、下载默认离线物料和同步镜像脚本。 |
+| `server/` | Go 后端源码目录，负责提供 Web API、生成 Ansible 配置、管理任务、下载物料和托管前端静态文件。 |
+| `web/` | Vue 前端源码目录，负责部署参数表单、组件选择、配置预览、任务按钮、环境状态和日志展示。 |
+| `.gitattributes` | Git LFS 跟踪规则，当前用于把已验证交付压缩包按 LFS 对象上传。 |
+| `.gitignore` | Git 忽略规则，排除运行日志、展开后的离线物料、构建缓存和本地二进制产物。 |
+| `README.md` | 项目入口说明，适合 GitHub 首页展示。 |
+
 ```text
 KubePilot/
 |-- ansible/              # 已归档的 Kubernetes Ansible 部署脚本

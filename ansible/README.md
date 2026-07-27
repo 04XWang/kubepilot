@@ -1,3 +1,19 @@
+## KubePilot 目录说明
+
+`ansible/` 是 KubePilot 归档的 Kubernetes 部署脚本目录。Web 页面提交任务后，Go 后端会复制本目录到 `runtime/jobs/<job-id>/workspace`，再根据用户参数生成 `inventory` 和 `group_vars/all.yml`，最后调用这里的 playbook 执行真实部署动作。
+
+主要入口:
+
+- `cluster.yml`: Kubernetes 集群部署主入口。
+- `download.yml`: 离线二进制包下载入口。
+- `fdisk.yml`: 数据盘格式化和挂载入口。
+- `reset.yml`: 节点清理/重置入口。
+- `group_vars/all.yml`: Kubernetes 版本、网络、组件和镜像仓库等全局变量模板。
+- `inventory`: 节点清单模板，Web 执行时会生成任务专用版本。
+- `roles/`: 各部署阶段的 Ansible role。
+
+以下为原部署脚本说明。
+
 ![](https://img.shields.io/github/forks/kubeop/k8s?style=social)
 ![](https://img.shields.io/github/watchers/kubeop/k8s?style=social )
 ![](https://img.shields.io/github/stars/kubeop/k8s?color=green&style=social)
@@ -401,4 +417,3 @@ ansible-playbook reset.yml -i inventory -l ${IP} -e "flush_iptables=true"
 ## 项目支持
 - 如果你觉得本项目还不错，可以通过 Star 来表示你的喜欢
 - 在公司或个人项目中使用，并帮忙推广给伙伴使用
-
